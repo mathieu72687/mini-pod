@@ -6,7 +6,9 @@ down, turns the fan up as the CO2 rises, and sends what it sees to the office ne
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/device-dark-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/device-light-still.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="docs/img/device-dark.avif">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/device-dark.webp">
+  <source type="image/avif" srcset="docs/img/device-light.avif">
   <img src="docs/img/device-light.webp" width="100%" alt="3D animation of an office booth, cut open. A person sits on a stool under the light, a CO2 display on the wall climbs to 984 ppm and the fan speeds up. They leave: the booth waits 30 seconds, switches the light off and runs the fan at 80 % until the display is below 700 ppm. Then somebody else comes in. On top of the booth, a controller board sends 8-byte frames down a CAN cable to a gateway, a small Linux box on a table. The gateway passes them on over MQTT to a laptop, which shows the state, the CO2, the fan and the light.">
 </picture>
 
