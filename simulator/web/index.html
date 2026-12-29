@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>mini-pod: simulated booth</title>
+<link rel="icon" href="data:,">
+<style>
+	body { font: 16px system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+	label { display: block; margin: .5rem 0; }
+	canvas { width: 100%; border: 1px solid #ccc; }
+</style>
+<h1>Simulated booth</h1>
+<p>The control logic is core/pod.c, compiled to WebAssembly. One second here is one minute in the booth.</p>
+<label>People <input id="people" type="number" min="0" max="2" value="1"></label>
+<label>Light <input id="light" type="range" min="0" max="100" value="70"></label>
+<label><input id="sensor" type="checkbox" checked> CO2 sensor works</label>
+<pre id="text"></pre>
+<p>CO2 over the last hour, from 400 to 1600 ppm:</p>
+<canvas id="chart" width="600" height="200"></canvas>
+<script type="module">
+	import { create } from "./pod.js";
+
+	const response = await fetch("pod.wasm");
+	const booth = await create(await response.arrayBuffer());
+	const byId = (id) => document.getElementById(id);
+	const pen = byId("chart").getContext("2d");
+	const history = [];
+
+	setInterval(() => {
+		booth.setPeople(Number(byId("people").value));
+		booth.setLight(Number(byId("light").value));
+		booth.setSensorOk(byId("sensor").checked);
+		booth.step(6); // every 0.1 s
+
+		const now = booth.read();
+		byId("text").textContent =
+			`state    ${now.state}\n` +
+			`CO2      ${now.co2.toFixed(0)} ppm\n` +
+			`sensor   ${now.reading === null ? "no reading" : `${now.reading} ppm`}\n` +
+			`fan      ${now.fan.toFixed(0)} %\n` +
+			`light    ${now.light} %`;
+
+		history.push(now.co2);
+		if (history.length > 600) {
+			history.shift();
+		}
+		pen.clearRect(0, 0, 600, 200);
+		pen.beginPath();
+		history.forEach((co2, x) => pen.lineTo(x, 200 - (co2 - 400) / 6));
+		pen.stroke();
+	}, 100);
+</script>
+</html>

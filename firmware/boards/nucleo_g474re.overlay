@@ -1,0 +1,15 @@
+/* CAN is already on PA11 (RX) and PA12 (TX) in the board file. It needs an external transceiver. */
+/ {
+	zephyr,user {
+		/* presence sensor on D2, high when it sees somebody */
+		presence-gpios = <&gpioa 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+		/* fan on D5 (PB4) at 25 kHz, light on D13 (PA5, also the green LED) at 1 kHz */
+		pwms = <&pwm3 1 PWM_USEC(40) PWM_POLARITY_NORMAL>,
+		       <&pwm2 1 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+		pwm-names = "fan", "light";
+	};
+};
+
+&timers3 {
+	st,prescaler = <0>; /* the board file divides by 10001: too slow for 25 kHz */
+};

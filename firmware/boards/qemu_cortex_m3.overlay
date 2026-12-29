@@ -1,0 +1,36 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	chosen {
+		zephyr,canbus = &can_sim;
+	};
+
+	aliases {
+		watchdog0 = &wdog;
+	};
+
+	can_sim: can_sim {
+		compatible = "zephyr,can-loopback";
+	};
+
+	gpio_sim: gpio_sim {
+		compatible = "zephyr,gpio-emul";
+		gpio-controller;
+		#gpio-cells = <2>;
+		ngpios = <1>;
+	};
+
+	zephyr,user {
+		presence-gpios = <&gpio_sim 0 GPIO_ACTIVE_HIGH>;
+	};
+
+	/* QEMU emulates this chip's watchdog. Zephyr's file for the chip leaves it out, but its
+	 * registers are those of the Arm CMSDK watchdog, for which there is a driver. */
+	soc {
+		wdog: watchdog@40000000 {
+			compatible = "arm,cmsdk-watchdog";
+			reg = <0x40000000 0x1000>;
+			clocks = <&sysclk>;
+		};
+	};
+};

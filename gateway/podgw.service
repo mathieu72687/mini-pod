@@ -1,0 +1,39 @@
+[Unit]
+Description=mini-pod gateway, CAN to MQTT
+After=network.target mosquitto.service
+
+[Service]
+Environment=POD_CAN=can0 POD_ID=demo
+ExecStart=/opt/podgw/current/podgw ${POD_CAN} ${POD_ID}
+Restart=always
+RestartSec=2
+
+# The program needs a CAN socket and a TCP socket. Everything else is taken away.
+DynamicUser=yes
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_CAN AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target

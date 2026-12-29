@@ -1,0 +1,36 @@
+name: gateway
+
+on:
+  push:
+    paths: [core/**, gateway/**, .github/workflows/ci-gateway.yml]
+  pull_request:
+    paths: [core/**, gateway/**, .github/workflows/ci-gateway.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gateway
+    env:
+      PYTHON: /usr/bin/python3 # the one that sees the packages installed by apt
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the tools, the broker and the vcan kernel module
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc make pkg-config libmosquitto-dev mosquitto mosquitto-clients \
+            python3-can python3-cryptography
+          # On some kernels vcan is in a separate package, on others it is already there.
+          sudo modprobe vcan || sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+      - run: make build/podgw
+      - run: make test
+      - run: make e2e
+      - if: failure()
+        run: journalctl -u podgw --no-pager | tail -100

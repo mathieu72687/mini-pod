@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>CO2 against fan energy: the core has the mean of a 75 % fan and a lower peak</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>CO2 against fan energy: the core has the mean of a 75 % fan and a lower peak</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 630 
+L 1200 630 
+L 1200 0 
+L 0 0 
+L 0 630 
+z
+" style="fill: none"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 16 630 
+L 1184 630 
+Q 1200 630 1200 614 
+L 1200 16 
+Q 1200 0 1184 0 
+L 16 0 
+Q 0 0 0 16 
+L 0 614 
+Q 0 630 16 630 
+z
+" style="fill: #f6f4ee"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_3">
+    <path d="M 90 535.5 
+L 584.930876 535.5 
+L 584.930876 215 
+L 90 215 
+L 90 535.5 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="90" y="568.695312" transform="rotate(-0 90 568.695312)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="181.653866" y="568.695312" transform="rotate(-0 181.653866 568.695312)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="273.307732" y="568.695312" transform="rotate(-0 273.307732 568.695312)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="364.961598" y="568.695312" transform="rotate(-0 364.961598 568.695312)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="456.615463" y="568.695312" transform="rotate(-0 456.615463 568.695312)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="548.269329" y="568.695312" transform="rotate(-0 548.269329 568.695312)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="337.465438" y="592.696875" transform="rotate(-0 337.465438 592.696875)">fan energy, Wh (estimated)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 90 512.539493 
+L 584.930876 512.539493 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="80" y="520.13715" transform="rotate(-0 80 520.13715)">900</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 90 452.826933 
+L 584.930876 452.826933 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_9">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="80" y="460.42459" transform="rotate(-0 80 460.42459)">1000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 90 393.114373 
+L 584.930876 393.114373 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_10">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="80" y="400.71203" transform="rotate(-0 80 400.71203)">1100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 90 333.401813 
+L 584.930876 333.401813 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_11">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="80" y="340.99947" transform="rotate(-0 80 340.99947)">1200</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 90 273.689253 
+L 584.930876 273.689253 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_12">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="80" y="281.28691" transform="rotate(-0 80 281.28691)">1300</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <path d="M 109.943881 248.06746 
+L 128.952893 326.419309 
+L 157.310599 381.264479 
+L 196.886738 421.796471 
+L 221.466014 438.337963 
+L 249.55105 452.969539 
+L 317.173272 477.688749 
+L 401.623144 497.769875 
+" clip-path="url(#pa32d285aa6)" style="fill: none; stroke: #2f6f86; stroke-width: 3; stroke-linecap: square"/>
+    <defs>
+     <path id="m45cff82680" d="M 0 7 
+C 1.856422 7 3.637059 6.262436 4.949747 4.949747 
+C 6.262436 3.637059 7 1.856422 7 0 
+C 7 -1.856422 6.262436 -3.637059 4.949747 -4.949747 
+C 3.637059 -6.262436 1.856422 -7 0 -7 
+C -1.856422 -7 -3.637059 -6.262436 -4.949747 -4.949747 
+C -6.262436 -3.637059 -7 -1.856422 -7 0 
+C -7 1.856422 -6.262436 3.637059 -4.949747 4.949747 
+C -3.637059 6.262436 -1.856422 7 0 7 
+z
+" style="stroke: #f6f4ee; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pa32d285aa6)">
+     <use xlink:href="#m45cff82680" x="109.943881" y="248.06746" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="128.952893" y="326.419309" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="157.310599" y="381.264479" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="196.886738" y="421.796471" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="221.466014" y="438.337963" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="249.55105" y="452.969539" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="317.173272" y="477.688749" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="401.623144" y="497.769875" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <defs>
+     <path id="mf46e5fed64" d="M 0 7 
+C 1.856422 7 3.637059 6.262436 4.949747 4.949747 
+C 6.262436 3.637059 7 1.856422 7 0 
+C 7 -1.856422 6.262436 -3.637059 4.949747 -4.949747 
+C 3.637059 -6.262436 1.856422 -7 0 -7 
+C -1.856422 -7 -3.637059 -6.262436 -4.949747 -4.949747 
+C -6.262436 -3.637059 -7 -1.856422 -7 0 
+C -7 1.856422 -6.262436 3.637059 -4.949747 4.949747 
+C -3.637059 6.262436 -1.856422 7 0 7 
+z
+" style="stroke: #f6f4ee; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pa32d285aa6)">
+     <use xlink:href="#mf46e5fed64" x="548.269329" y="502.43254" style="fill: #666d70; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <defs>
+     <path id="maa32094d5f" d="M 0 9 
+C 2.386828 9 4.676219 8.051703 6.363961 6.363961 
+C 8.051703 4.676219 9 2.386828 9 0 
+C 9 -2.386828 8.051703 -4.676219 6.363961 -6.363961 
+C 4.676219 -8.051703 2.386828 -9 0 -9 
+C -2.386828 -9 -4.676219 -8.051703 -6.363961 -6.363961 
+C -8.051703 -4.676219 -9 -2.386828 -9 0 
+C -9 2.386828 -8.051703 4.676219 -6.363961 6.363961 
+C -4.676219 8.051703 -2.386828 9 0 9 
+z
+" style="stroke: #f6f4ee; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pa32d285aa6)">
+     <use xlink:href="#maa32094d5f" x="222.19334" y="437.416251" style="fill: #d9480f; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 90 535.5 
+L 584.930876 535.5 
+" style="fill: none; stroke: #d9d5ca; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="118.943881" y="239.06746" transform="rotate(-0 118.943881 239.06746)">40 %</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="166.310599" y="372.264479" transform="rotate(-0 166.310599 372.264479)">60 %</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="258.55105" y="443.969539" transform="rotate(-0 258.55105 443.969539)">80 %</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="410.623144" y="488.769875" transform="rotate(-0 410.623144 488.769875)">100 %</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #666d70" x="90" y="201" transform="rotate(-0 90 201)">mean CO2 while occupied, ppm</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 669.069124 535.5 
+L 1164 535.5 
+L 1164 215 
+L 669.069124 215 
+L 669.069124 535.5 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_20"/>
+     <g id="text_18">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="669.069124" y="568.695312" transform="rotate(-0 669.069124 568.695312)">0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_21"/>
+     <g id="text_19">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="760.72299" y="568.695312" transform="rotate(-0 760.72299 568.695312)">20</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_22"/>
+     <g id="text_20">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="852.376856" y="568.695312" transform="rotate(-0 852.376856 568.695312)">40</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_23"/>
+     <g id="text_21">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="944.030722" y="568.695312" transform="rotate(-0 944.030722 568.695312)">60</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_24"/>
+     <g id="text_22">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="1035.684588" y="568.695312" transform="rotate(-0 1035.684588 568.695312)">80</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_25"/>
+     <g id="text_23">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="1127.338454" y="568.695312" transform="rotate(-0 1127.338454 568.695312)">100</text>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: middle; fill: #666d70" x="916.534562" y="592.696875" transform="rotate(-0 916.534562 592.696875)">fan energy, Wh (estimated)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_26">
+      <path d="M 669.069124 459.898476 
+L 1164 459.898476 
+" clip-path="url(#p7439fe6d10)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27"/>
+     <g id="text_25">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="659.069124" y="467.496132" transform="rotate(-0 659.069124 467.496132)">1200</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_28">
+      <path d="M 669.069124 382.129164 
+L 1164 382.129164 
+" clip-path="url(#p7439fe6d10)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29"/>
+     <g id="text_26">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="659.069124" y="389.72682" transform="rotate(-0 659.069124 389.72682)">1400</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_30">
+      <path d="M 669.069124 304.359853 
+L 1164 304.359853 
+" clip-path="url(#p7439fe6d10)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31"/>
+     <g id="text_27">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="659.069124" y="311.957509" transform="rotate(-0 659.069124 311.957509)">1600</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_32">
+      <path d="M 669.069124 226.590542 
+L 1164 226.590542 
+" clip-path="url(#p7439fe6d10)" style="fill: none; stroke: #d9d5ca; stroke-width: 1.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33"/>
+     <g id="text_28">
+      <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end; fill: #666d70" x="659.069124" y="234.188198" transform="rotate(-0 659.069124 234.188198)">1800</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <path d="M 689.013006 248.06746 
+L 708.022017 329.001751 
+L 736.379724 385.033235 
+L 775.955863 426.122992 
+L 800.535138 442.815705 
+L 828.620174 457.54457 
+L 896.242396 482.35108 
+L 980.692268 502.43254 
+" clip-path="url(#p7439fe6d10)" style="fill: none; stroke: #2f6f86; stroke-width: 3; stroke-linecap: square"/>
+    <g clip-path="url(#p7439fe6d10)">
+     <use xlink:href="#m45cff82680" x="689.013006" y="248.06746" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="708.022017" y="329.001751" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="736.379724" y="385.033235" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="775.955863" y="426.122992" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="800.535138" y="442.815705" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="828.620174" y="457.54457" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="896.242396" y="482.35108" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+     <use xlink:href="#m45cff82680" x="980.692268" y="502.43254" style="fill: #2f6f86; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_35">
+    <g clip-path="url(#p7439fe6d10)">
+     <use xlink:href="#mf46e5fed64" x="1127.338454" y="502.43254" style="fill: #666d70; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <g clip-path="url(#p7439fe6d10)">
+     <use xlink:href="#maa32094d5f" x="801.262464" y="479.798571" style="fill: #d9480f; stroke: #f6f4ee; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 669.069124 535.5 
+L 1164 535.5 
+" style="fill: none; stroke: #d9d5ca; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="698.013006" y="239.06746" transform="rotate(-0 698.013006 239.06746)">40 %</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="745.379724" y="376.033235" transform="rotate(-0 745.379724 376.033235)">60 %</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="837.620174" y="448.54457" transform="rotate(-0 837.620174 448.54457)">80 %</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="989.692268" y="493.43254" transform="rotate(-0 989.692268 493.43254)">100 %</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #666d70" x="669.069124" y="201" transform="rotate(-0 669.069124 201)">peak CO2 while occupied, ppm</text>
+   </g>
+  </g>
+  <g id="line2d_37">
+   <path d="M 48 141 
+L 82 141 
+" style="fill: none; stroke: #d9480f; stroke-width: 5; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_38">
+   <path d="M 300 141 
+L 334 141 
+" style="fill: none; stroke: #2f6f86; stroke-width: 5; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_39">
+   <path d="M 750 141 
+L 784 141 
+" style="fill: none; stroke: #666d70; stroke-width: 5; stroke-linecap: square"/>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="48" y="62" transform="rotate(-0 48 62)">Against fixed speeds</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #666d70" x="48" y="98" transform="rotate(-0 48 98)">each dot is the whole simulated day; lower left is better</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="94" y="146.715703" transform="rotate(-0 94 146.715703)">core/pod.c</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="346" y="146.715703" transform="rotate(-0 346 146.715703)">fixed speed with presence</text>
+  </g>
+  <g id="text_38">
+   <text style="font-size: 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #15181a" x="796" y="146.774141" transform="rotate(-0 796 146.774141)">always full speed</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa32d285aa6">
+   <rect x="90" y="215" width="494.930876" height="320.5"/>
+  </clipPath>
+  <clipPath id="p7439fe6d10">
+   <rect x="669.069124" y="215" width="494.930876" height="320.5"/>
+  </clipPath>
+ </defs>
+</svg>
