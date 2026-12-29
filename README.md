@@ -1,88 +1,89 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.svg">
-  <img src="docs/img/hero-light.svg" width="100%" alt="mini-pod, a simulated office booth, drawn in section. Somebody sits down: the light comes on, the CO2 climbs and the fan speeds up. They leave: after 30 seconds of waiting, a purge changes the air. Each state travels from the firmware over CAN to the gateway, then to MQTT.">
-</picture>
-
 # mini-pod
 
-A small model of a connected office booth: Zephyr firmware, a CAN to MQTT gateway with signed updates, and a simulator of
-the air inside. Somebody sits down, the light comes on, the fan follows the CO2. They leave, the booth waits 30 seconds,
-then changes the air for the next person.
-
-**Everything here is simulated.** No real booth, sensor or board has been used yet. The picture is computed too:
-`core/pod.c` ran an 8-minute visit in the simulator, and the frames are the ones the protocol gives for it.
-
-## What is proven
-
-| Part and stack | Proven, and not |
-|---|---|
-| **[`core/`](core)**<br>C11, integers only | the control logic, run by the tests of the firmware and of the simulator |
-| **[`firmware/`](firmware)**<br>C, Zephyr 4.5, CAN, PWM, watchdog | 15 tests on an emulated Cortex-M3 (QEMU)<br>**Not yet:** it compiles for a Nucleo-G474RE but has never run on a board |
-| **[`gateway/`](gateway)**<br>C, SocketCAN, MQTT, systemd; Python and Ed25519 for updates | 15 unit tests, and 9 end-to-end tests in an Ubuntu VM on a virtual CAN bus<br>**Not yet:** a real CAN bus or a real pod |
-| **[`simulator/`](simulator)**<br>Python, WebAssembly | 6 tests in Python, 3 in Node; both languages give the same curve<br>**Not yet:** the air model was not compared with a real booth |
-
-The end-to-end tests stop the broker, kill the gateway, cut the CAN interface, send a wrong CRC, install a broken update
-(rolled back) and a tampered one (refused). GitHub runs the tests of a part each time it changes ([results](../../actions)).
-
-## How it fits together
+The electronics of a small soundproof office booth, in simulation. A controller switches the light on when somebody sits
+down, turns the fan up as the CO2 rises, and sends what it sees to the office network.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/architecture-dark.svg">
-  <img src="docs/img/architecture-light.svg" width="100%" alt="The file core/pod.c is compiled into the Zephyr firmware and into the simulator. The firmware sends the CAN frame 0x101, bytes 01 03 2a 46 e8 03 07 47, to the Linux gateway, which publishes it as JSON over MQTT. A light command comes back as frame 0x201.">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/device-dark-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/device-light-still.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/device-dark.webp">
+  <img src="docs/img/device-light.webp" width="100%" alt="3D animation of an office booth, cut open. A person sits on a stool under the light, a CO2 display on the wall climbs to 984 ppm and the fan speeds up. They leave: the booth waits 30 seconds, switches the light off and runs the fan at 80 % until the display is below 700 ppm. Then somebody else comes in. On top of the booth, a controller board sends 8-byte frames down a CAN cable to a gateway, a small Linux box on a table. The gateway passes them on over MQTT to a laptop, which shows the state, the CO2, the fan and the light.">
 </picture>
 
-One C file decides, and it is never rewritten: the firmware, the Python simulator and the browser demo all compile the same
-`core/pod.c`. The parts agree on one page, [`docs/protocol.md`](docs/protocol.md), and the frame in the picture is its test
-reference.
+<sub>I haven't built this booth or used a real board: everything runs in simulation. The numbers come from the project's own
+control code, twelve minutes squeezed into twelve seconds. The purple dots stand for the CO2.</sub>
 
-## Does the logic work well?
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/stack-dark.svg">
+  <img src="docs/img/stack-light.svg" width="100%" alt="Main tools: C, Zephyr RTOS, CAN bus, Linux, MQTT, Python, WebAssembly">
+</picture>
 
-Partly. In the simulated day it keeps the CO2 peak 95 ppm lower than a fixed fan that uses the same energy, with the same
-average: it speeds up for two people, and lets the CO2 go a little higher for one.
+## A visit
+
+Somebody comes in and sits down, and the light comes on. The fan stays at 30 % as long as the air is below 800 ppm of CO2.
+Above that it speeds up, and it reaches full speed at 1200 ppm. With one person it settles near 984 ppm, with the fan at 62 %.
+
+When the person leaves, nothing changes for 30 seconds, because a motion detector can also lose somebody who is just
+sitting still. After that the light goes off and the fan runs at 80 % to clean the air for the next person. It stops below
+700 ppm, or after five minutes.
+
+## From the booth to the network
+
+The controller is written in C on Zephyr, a small real-time system. Every second, and each time the state changes, it sends
+8 bytes on a CAN bus, the two-wire cable used in cars. Four minutes into the visit, they are:
+
+```
+01 03 3a 46 be 03 05 22      occupied, fan 58 %, light 70 %, 958 ppm
+```
+
+The last two bytes are a counter and a checksum. The gateway is a Linux program, also in C. It
+checks each frame and publishes it as JSON over MQTT, and it can send a light command the other way. If the booth is silent
+for 3 seconds, it is reported offline. The full format is in [`docs/protocol.md`](docs/protocol.md).
+
+A small Python tool updates the gateway. It only accepts signed versions, and puts the old one back if the new one doesn't work.
+
+## Is this fan control any good?
+
+I compared it with a fan that always runs at 75 % when somebody is inside, over an invented day. Both use the same energy:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/day-dark.svg">
-  <img src="docs/img/day-light.svg" width="100%" alt="CO2 over a simulated day. The core peaks at 1149 ppm for 28.8 Wh, a fan fixed at 75 % with presence at 1244 ppm for 28.7 Wh. With one person the core stays near 985 ppm and the fixed fan near 920.">
+  <img src="docs/img/day-light.svg" width="100%" alt="CO2 over a simulated day. The controller peaks at 1149 ppm for 28.8 Wh, a fan fixed at 75 % with presence at 1244 ppm for 28.7 Wh. With one person the controller stays near 985 ppm and the fixed fan near 920.">
 </picture>
 
-With a slow sensor it loses that advantage. When the sensor fails, it falls back to a 60 % fan, which is too low for two people:
+The peak is 95 ppm lower, because the fan speeds up when there are two people. The average is about the same. With a CO2 sensor
+four times slower, the simple fan wins.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/sensor-failure-dark.svg">
-  <img src="docs/img/sensor-failure-light.svg" width="100%" alt="The CO2 sensor fails from 13:20 to 14:20 with two people inside. The fan drops from about 90 % to 60 % and the CO2 rises to 1393 ppm, instead of 1149 ppm at most with a working sensor.">
-</picture>
+## Try it
 
-Both charts come from `uv run python compare.py` in `simulator/`. The model, its assumptions and the full table are in
-[`simulator/README.md`](simulator/README.md).
+[`core/pod.c`](core/pod.c) takes all the decisions. The firmware, the Python simulator and a small web page all compile that
+same file. To print the visit in the picture, you need Python 3 and a C compiler:
 
-## Known weak points
+```sh
+python3 simulator/visit.py
+```
 
-- `POD_FAN_NO_SENSOR` (60 %) lets two people reach 1393 ppm in the simulation. 80 % would keep them near 1200.
-- Nothing filters the CO2 reading, so sensor noise makes the fan move by several percent.
-- If the office air is already above 700 ppm, a purge always lasts its full five minutes.
-- The firmware reports the light as it is, not as it was asked, so a command can't be confirmed while the booth is empty.
-
-## Run it
-
-The quickest look is the browser demo, where one second is one minute in the booth. It needs only Python:
+For the web page, where you can let people in and break the sensor, Python is enough:
 
 ```sh
 cd simulator
-python3 -m http.server
+python3 -m http.server     # then open http://localhost:8000/web/
 ```
 
-Then open `http://localhost:8000/web/`.
+The tests are explained in [`firmware/`](firmware), [`gateway/`](gateway) and [`simulator/`](simulator), and GitHub runs
+them at each change ([results](../../actions)).
 
-The tests, each from the folder of its part (its README says what to install):
+## Where it stands
 
-```sh
-uv run pytest                                            # simulator
-west twister -T tests -p qemu_cortex_m3 -O build/tests   # firmware
-make test                                                # gateway
-```
+The firmware runs on an emulated processor (QEMU). It compiles for a Nucleo-G474RE board but has never run on one, and
+there is no driver for a CO2 sensor yet. I tested the gateway in a Linux virtual machine with a virtual CAN bus. The size of
+the booth and the strength of the fan are assumptions, and I couldn't compare the air model with a real booth.
 
-`make e2e` in `gateway/` changes the system: use a throwaway Linux VM.
+Some things I would change:
 
-`python3 docs/img/draw.py` draws the two animated pictures again.
+- If the CO2 sensor fails, the fan stays at 60 %. That's too little for two people: they reach 1393 ppm.
+- Sensor noise isn't filtered, so the fan speed moves by a few percent all the time.
+- In an office already above 700 ppm, cleaning the air always takes the full five minutes.
+- While the booth is empty it reports the light as 0, so you can't tell if a light command arrived.
 
 MIT licence.

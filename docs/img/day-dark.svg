@@ -1654,10 +1654,10 @@ L 474 141
 " style="fill: none; stroke: #7fb2c4; stroke-width: 5; stroke-linecap: square"/>
   </g>
   <g id="text_17">
-   <text style="font-size: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #eceae4" x="48" y="62" transform="rotate(-0 48 62)">Same energy, lower peak</text>
+   <text style="font-size: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #eceae4" x="48" y="62" transform="rotate(-0 48 62)">A simulated day, with the same fan energy</text>
   </g>
   <g id="text_18">
-   <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #8a9294" x="48" y="98" transform="rotate(-0 48 98)">CO2 in the booth over a simulated day, ppm</text>
+   <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #8a9294" x="48" y="98" transform="rotate(-0 48 98)">CO2 in the booth, ppm</text>
   </g>
   <g id="text_19">
    <text style="font-size: 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #eceae4" x="94" y="146.715703" transform="rotate(-0 94 146.715703)">core/pod.c, 28.8 Wh</text>

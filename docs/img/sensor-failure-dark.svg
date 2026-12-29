@@ -1039,7 +1039,7 @@ L 634 141
 " style="fill: none; stroke: #7fb2c4; stroke-width: 5; stroke-linecap: square"/>
   </g>
   <g id="text_19">
-   <text style="font-size: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #eceae4" x="48" y="62" transform="rotate(-0 48 62)">Known weak point: the CO2 sensor fails</text>
+   <text style="font-size: 28px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #eceae4" x="48" y="62" transform="rotate(-0 48 62)">The CO2 sensor fails for an hour</text>
   </g>
   <g id="text_20">
    <text style="font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: start; fill: #8a9294" x="48" y="98" transform="rotate(-0 48 98)">simulated, two people inside until 14:00</text>

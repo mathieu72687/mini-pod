@@ -86,7 +86,7 @@ def save(fig, name, theme, description):
 
 def draw_day(theme, c, core, fixed):
     height = 660
-    fig, (ax, who) = new_figure(c, height, "Same energy, lower peak", "CO2 in the booth over a simulated day, ppm",
+    fig, (ax, who) = new_figure(c, height, "A simulated day, with the same fan energy", "CO2 in the booth, ppm",
                                 2, sharex=True, height_ratios=[6, 1])
     fig.subplots_adjust(left=0.075, right=0.96, top=1 - 175 / height, bottom=0.1, hspace=0.2)
     energy = [measure(trace)["energy"] for trace in (core, fixed)]
@@ -135,7 +135,7 @@ def draw_tradeoff(theme, c, full, fixed, core):
 
 def draw_failure(theme, c, normal, failed):
     height = 710
-    fig, (air, fan) = new_figure(c, height, "Known weak point: the CO2 sensor fails",
+    fig, (air, fan) = new_figure(c, height, "The CO2 sensor fails for an hour",
                                  "simulated, two people inside until 14:00", 2, sharex=True, height_ratios=[2, 1])
     fig.subplots_adjust(left=0.075, right=0.96, top=1 - 210 / height, bottom=0.09, hspace=0.3)
     key(fig, c, height, 48, c["signal"], "sensor fails from 13:20 to 14:20")
